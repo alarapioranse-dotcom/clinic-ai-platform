@@ -207,6 +207,30 @@ unless marked UTC.
 | Comparison         | Both outputs sha256 `c687e6d918f4201ec86341b86554cf2d8f472b02d09ea3e1e1694bf2a6303aed`; `diff`: **IDENTICAL**.                                                                                                                                                                                                                           |
 | 6. Deletion        | The Owner deleted `clinic-ai-db-drill-20261115` the same day, confirmed `clinic-ai-db` still present, and cleared Termux (`CLEARED`).                                                                                                                                                                                                    |
 
+### Correction (2026-12-05): the copy was not deleted on 2026-11-15
+
+Step 6 above is wrong as recorded. The deletion on 2026-11-15 did not take effect, and the copy stayed
+on Render for almost three weeks:
+
+- In early December the Owner saw `clinic-ai-db-drill-20261115` (`dpg-dbsqinafngtc738aru40-a`) still
+  listed and billed in the Render dashboard, with no connections since at least 2026-11-20. Render had
+  also scheduled maintenance for it on 2026-12-10.
+- On 2026-12-04 at about 23:35 UTC (2026-12-05 01:35 Europe/Athens) the implementation agent listed
+  the workspace's PostgreSQL instances through Render's API, read-only. The copy was listed with status
+  `available`, not suspended, created `2026-11-15T12:45:17Z`, region Frankfurt, database
+  `clinic_ai_platform_hti2`. Its IP allow list was `0.0.0.0/0`, the setting it copied from production,
+  so for that whole time anyone holding its credentials could reach it from the internet. It held a
+  copy of production as of 2026-11-15: the seed clinic only, with no patient data.
+- About 23:40 UTC the same night the Owner deleted it in the Render dashboard (Settings, Delete
+  Database, confirmation phrase `sudo delete database clinic-ai-db-drill-20261115`). Immediately
+  afterwards a second read-only listing through Render's API showed only `clinic-ai-db` (available)
+  and `clinic-ai-demo-db` (suspended). The copy is gone.
+
+What this changes: nothing in the drill's result (steps 1-5 and the comparison stand). It shows that a
+deletion in the Render dashboard must be verified afterwards, by checking that the instance is no
+longer listed, before it is recorded as done. The next drill should record that check as part of
+step 6.
+
 Production output (identical to the copy's; contains only counts, digests, role names and the seed
 clinic's id):
 

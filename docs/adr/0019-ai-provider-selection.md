@@ -11,7 +11,8 @@ Proposed
 correspondence of 2026-10-19 to 2026-10-23 and the Scaleway binding documents read; revised
 2026-10-27 to record Scaleway correspondence of 2026-10-26 and 2026-10-27; revised 2026-11-13 to
 record the OVHcloud answer of 2026-11-05 and the conflict found between OVHcloud's product page and
-its HDS register.
+its HDS register; revised 2026-12-05 to record OVHcloud's silence since 2026-11-13 and the owner's
+deadline of 2026-12-15.
 
 ## Phase
 
@@ -521,6 +522,22 @@ with the HDS question. The DPA of 1 June 2024 and the register still have to be 
 ADR-0009 §4. OVHcloud had not answered the follow-up of 2026-11-13 as of 2026-11-16.
 
 Neither OVHcloud nor Scaleway passes gate 1 (Contract) as of 2026-11-16. No provider is selected.
+
+### OVHcloud silence and the owner's deadline, 2026-11-16 to 2026-12-05
+
+OVHcloud has not answered the follow-up sent to `dpo@ovh.com` on 2026-11-13 (referencing
+`CS16972065`). A search of the owner's mailbox on 2026-12-05 for OVHcloud messages since 2026-11-12
+found only that sent follow-up. IONOS has still sent no substantive answer.
+
+On 2026-12-05 the owner set **2026-12-15** as the deadline for OVHcloud's answer. After that date
+the implementation agent presents the owner with a final comparison of the candidates, limited to
+gate-1 (Contract) evidence: for each candidate, the binding document and clause read for each
+mandatory constraint, or that none was found. The owner then decides. This ruling does not by
+itself change OVHcloud's status, does not select a provider, and says nothing about what happens to
+OVHcloud if it does not answer by the deadline; that is for the owner to decide with the comparison.
+Whether OVHcloud is told of the deadline is a separate owner decision.
+
+Neither OVHcloud nor Scaleway passes gate 1 (Contract) as of 2026-12-05. No provider is selected.
 
 ### Classification: every mandatory constraint is VERIFICATION REQUIRED, for every candidate
 
